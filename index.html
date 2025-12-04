@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Usuarios y Tareas</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h1>Sistema de Gestión - API REST</h1>
+
+    <!-- SECCIÓN USUARIOS -->
+    <section class="seccion">
+        <h2>👥 USUARIOS</h2>
+        
+        <div class="formulario">
+            <h3>Crear Usuario</h3>
+            <form id="userForm">
+                <input type="text" id="userName" placeholder="Nombre" required>
+                <input type="email" id="userEmail" placeholder="Email" required>
+                <button type="submit">Crear</button>
+            </form>
+        </div>
+
+        <div class="lista">
+            <h3>Lista de Usuarios</h3>
+            <button onclick="loadUsers()">Actualizar</button>
+            <div id="userList"></div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN TAREAS -->
+    <section class="seccion">
+        <h2>✅ TAREAS</h2>
+        
+        <div class="formulario">
+            <h3>Crear Tarea</h3>
+            <form id="taskForm">
+                <select id="taskUserId" required>
+                    <option value="">Seleccionar Usuario</option>
+                </select>
+                <input type="text" id="taskTitle" placeholder="Título" required>
+                <textarea id="taskDescription" placeholder="Descripción" required></textarea>
+                <button type="submit">Crear</button>
+            </form>
+        </div>
+
+        <div class="lista">
+            <h3>Lista de Tareas</h3>
+            <button onclick="loadTasks()">Actualizar</button>
+            <div id="taskList"></div>
+        </div>
+    </section>
+
+    <!-- MODAL EDITAR USUARIO -->
+    <div id="modalUser" class="modal">
+        <div class="modal-contenido">
+            <h3>Editar Usuario</h3>
+            <form id="editUserForm">
+                <input type="hidden" id="editUserId">
+                <input type="text" id="editUserName" placeholder="Nombre" required>
+                <input type="email" id="editUserEmail" placeholder="Email" required>
+                <button type="submit">Guardar</button>
+                <button type="button" onclick="cerrarModal('modalUser')">Cancelar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL EDITAR TAREA -->
+    <div id="modalTask" class="modal">
+        <div class="modal-contenido">
+            <h3>Editar Tarea</h3>
+            <form id="editTaskForm">
+                <input type="hidden" id="editTaskId">
+                <select id="editTaskUserId" required></select>
+                <input type="text" id="editTaskTitle" placeholder="Título" required>
+                <textarea id="editTaskDescription" placeholder="Descripción" required></textarea>
+                <button type="submit">Guardar</button>
+                <button type="button" onclick="cerrarModal('modalTask')">Cancelar</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
